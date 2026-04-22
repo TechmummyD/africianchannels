@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Prime Video — Watch Live News | Local, National, Business, Weather & More</title>
+  <link href="https://fonts.googleapis.com/css2?family=Amazon+Ember:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Amazon Ember', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #0F171E;
+      color: #FFFFFF;
+      overflow-x: hidden;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #1A242F; }
+    ::-webkit-scrollbar-thumb { background: #79B8F3; border-radius: 8px; }
+
+    /* ========= DOUBLE NAVIGATION - FULLY RESPONSIVE ========= */
+    /* Top Amazon Bar */
+    .amazon-top-bar {
+      background: #131921;
+      padding: 0.5rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.85rem;
+      position: relative;
+      z-index: 1001;
+    }
+    .amazon-logo {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: white;
+      text-decoration: none;
+    }
+    .amazon-logo span {
+      font-weight: 400;
+      color: #FEBD69;
+    }
+    .amazon-nav-links {
+      display: flex;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .amazon-nav-links a {
+      color: white;
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 500;
+      transition: 0.2s;
+    }
+    .amazon-nav-links a:hover {
+      color: #FEBD69;
+      text-decoration: underline;
+    }
+    .prime-badge {
+      background: #00A8E1;
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      font-size: 0.7rem;
+      font-weight: 700;
+    }
+    /* Email input on top bar */
+    .top-email {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: #1A242F;
+      padding: 0.3rem 0.8rem;
+      border-radius: 20px;
+      margin-left: 180px;
+    }
+    .top-email i {
+      color: #79B8F3;
+      font-size: 0.8rem;
+    }
+    .top-email input {
+      background: transparent;
+      border: none;
+      color: white;
+      font-size: 0.75rem;
+      width: 140px;
+      outline: none;
+    }
+    .top-email input::placeholder {
+      color: #8c9aa8;
+    }
+    /* SEARCH CONTAINER - with typeable input */
+    .search-container {
+      display: flex;
+      align-items: center;
+      background: white;
+      border-radius: 30px;
+      overflow: hidden;
+      min-width: 250px;
+      transition: all 0.2s;
+    }
+    .search-container input {
+      flex: 1;
+      padding: 0.7rem 1rem;
+      border: none;
+      outline: none;
+      font-size: 0.85rem;
+      color: #131921;
+      font-weight: 500;
+    }
+    .search-container input::placeholder {
+      color: #888;
+    }
+    .search-container button {
+      background: #FEBD69;
+      border: none;
+      padding: 0.7rem 1.5rem;
+      cursor: pointer;
+      font-weight: 700;
+      color: #131921;
+      transition: 0.2s;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .search-container button:hover {
+      background: #ffcd7e;
+    }
+    /* Cart Icon with Badge */
+    .cart-icon {
+      position: relative;
+      cursor: pointer;
+      font-size: 1.2rem;
+      color: white;
+      transition: 0.2s;
+    }
+    .cart-icon:hover {
+      color: #FEBD69;
+    }
+    .cart-count {
+      position: absolute;
+      top: -8px;
+      right: -12px;
+      background: #E50914;
+      color: white;
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 0px 5px;
+      border-radius: 20px;
+      min-width: 18px;
+      text-align: center;
+    }
+    .location-text {
+      color: #ccc;
+      font-size: 0.7rem;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+    .top-bar-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: white;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    /* Prime Video Main Navigation */
+    .prime-nav {
+      background: #0F171E;
+      border-bottom: 1px solid #1A242F;
+      padding: 0.7rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .prime-logo {
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #FFFFFF, #79B8F3);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .prime-logo img {
+     width: 150px;
+    height: 100px;
+              }
+    .prime-menu {
+      display: flex;
+      gap: 1.8rem;
+      list-style: none;
+    }
+    .prime-menu li a {
+      text-decoration: none;
+      color: #FFFFFF;
+      font-weight: 500;
+      font-size: 0.9rem;
+      transition: 0.2s;
+      opacity: 0.9;
+    }
+    .prime-menu li a:hover, .prime-menu li a.active {
+      color: #79B8F3;
+      opacity: 1;
+    }
+    .prime-actions {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+    }
+    .prime-actions i {
+      font-size: 1.2rem;
+      cursor: pointer;
+      color: #FFFFFF;
+      opacity: 0.9;
+      transition: 0.2s;
+    }
+    .prime-actions i:hover {
+      color: #79B8F3;
+    }
+    .avatar {
+      width: 32px;
+      height: 32px;
+      background: #79B8F3;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.8rem;
+      color: #0F171E;
+    }
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      color: white;
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+
+    /* Responsive Navigation */
+    @media (max-width: 900px) {
+      .amazon-nav-links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.8rem;
+        padding: 1rem 0;
+        order: 5;
+      }
+      .amazon-nav-links.show {
+        display: flex;
+      }
+      .top-bar-toggle {
+        display: block;
+      }
+      .search-container {
+        order: 1;
+        min-width: 180px;
+      }
+      .top-email {
+        order: 2;
+      }
+      .cart-icon {
+        order: 3;
+      }
+      .location-text {
+        display: none;
+      }
+    }
+    @media (max-width: 768px) {
+      .prime-menu {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+        padding: 1rem 0;
+      }
+      .prime-menu.show {
+        display: flex;
+      }
+      .mobile-menu-btn {
+        display: block;
+      }
+      .prime-nav {
+        position: relative;
+      }
+      .hero-content h1 {
+        font-size: 1.5rem;
+      }
+      .card {
+        width: 200px;
+      }
+      .search-container {
+        min-width: 160px;
+      }
+      .search-container input {
+        padding: 0.5rem 0.8rem;
+        font-size: 0.75rem;
+      }
+      .search-container button {
+        padding: 0.5rem 1rem;
+        font-size: 0.75rem;
+      }
+    }
+    @media (max-width: 550px) {
+      .top-email {
+        display: none;
+      }
+      .search-container {
+        width: 100%;
+        order: 1;
+      }
+    }
+
+    /* Location Warning */
+    .location-warning {
+      background: #1A242F;
+      padding: 0.5rem 2rem;
+      font-size: 0.75rem;
+      color: #b0c4de;
+      text-align: center;
+    }
+
+    /* Hero Section */
+    .hero-section {
+      width: 100%;
+      position: relative;
+      margin-bottom: 2rem;
+    }
+    .hero-banner {
+      background: linear-gradient(135deg, #1a2a3a 0%, #0F171E 100%);
+      padding: 1.5rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .hero-text h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+    .hero-text h1 span {
+      color: #79B8F3;
+    }
+    .hero-text p {
+      color: #b0c4de;
+      font-size: 0.85rem;
+    }
+    .hero-badge {
+      background: #FEBD69;
+      color: #131921;
+      padding: 0.4rem 1rem;
+      border-radius: 30px;
+      font-weight: 700;
+      font-size: 0.8rem;
+    }
+    .slider-container {
+      position: relative;
+      width: 100%;
+      height: 65vh;
+      min-height: 450px;
+      overflow: hidden;
+    }
+    .slide {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center 30%;
+      opacity: 0;
+      transition: opacity 0.8s ease-in-out;
+      z-index: 1;
+    }
+    .slide.active {
+      opacity: 1;
+      z-index: 2;
+    }
+    .slide-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, #0F171E 60%, rgba(15,23,30,0.6) 85%, transparent 100%);
+      z-index: 3;
+    }
+    .hero-content {
+      position: absolute;
+      bottom: 25%;
+      left: 5%;
+      max-width: 500px;
+      z-index: 4;
+      animation: fadeUp 0.6s ease;
+    }
+
+    .pop-image{
+      width:400px;
+      height: 400px;
+     cursor: pointer;
+     position: absolute;
+     z-index: 1000;
+     top:50px;
+     left: 400px;
+     transition: transform 0.4s ease; /* smooth animation */ 
+    }
+    .pop-image:hover{
+      transform: scale(1.2);
+
+    }
+
+
+    .hero-content h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+    }
+    .hero-description {
+      font-size: 0.9rem;
+      line-height: 1.4;
+      color: #DDD;
+      margin-bottom: 1.2rem;
+    }
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .btn-watch, .btn-info {
+      border: none;
+      padding: 0.5rem 1.5rem;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+    }
+    .btn-watch {
+      background: #79B8F3;
+      color: #0F171E;
+    }
+    .btn-watch:hover {
+      background: #8cc4ff;
+      transform: scale(1.02);
+    }
+    .btn-info {
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(5px);
+      color: white;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hero-bullets {
+      position: absolute;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 12px;
+      z-index: 20;
+    }
+    .bullet {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.5);
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .bullet.active {
+      background: #79B8F3;
+      width: 24px;
+      border-radius: 10px;
+    }
+
+    /* Content Rows */
+    .rows-container {
+      padding: 0 2rem 2rem 2rem;
+    }
+    .row {
+      margin-bottom: 2.5rem;
+      position: relative;
+    }
+    .row-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 0.8rem;
+      padding-left: 0.2rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .row-header h2 {
+      font-size: 1.4rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .row-header h2 i {
+      color: #79B8F3;
+    }
+    .row-header a {
+      color: #79B8F3;
+      font-size: 0.8rem;
+      text-decoration: none;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .infinite-slider-wrapper {
+      position: relative;
+      overflow: hidden;
+      border-radius: 12px;
+    }
+    .infinite-track {
+      display: flex;
+      gap: 1rem;
+      overflow-x: auto;
+      scrollbar-width: thin;
+      padding-bottom: 0.8rem;
+      scroll-behavior: smooth;
+    }
+    .infinite-track::-webkit-scrollbar {
+      height: 5px;
+    }
+    .infinite-track::-webkit-scrollbar-track {
+      background: #1A242F;
+      border-radius: 10px;
+    }
+    .infinite-track::-webkit-scrollbar-thumb {
+      background: #79B8F3;
+      border-radius: 10px;
+    }
+    .scroll-arrow {
+      position: absolute;
+      top: 45%;
+      transform: translateY(-50%);
+      background: rgba(15,23,30,0.9);
+      backdrop-filter: blur(8px);
+      border: none;
+      color: white;
+      width: 36px;
+      height: 60px;
+      cursor: pointer;
+      z-index: 15;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.2s;
+      border-radius: 8px;
+      opacity: 0;
+    }
+    .row:hover .scroll-arrow {
+      opacity: 0.9;
+    }
+    .scroll-arrow.left { left: 0; }
+    .scroll-arrow.right { right: 0; }
+    .scroll-arrow:hover {
+      background: #79B8F3;
+      width: 42px;
+    }
+
+    /* Cards */
+    .card {
+      flex: 0 0 auto;
+      width: 250px;
+      border-radius: 12px;
+      background: #1A242F;
+      overflow: hidden;
+      transition: transform 0.25s ease, box-shadow 0.25s;
+      position: relative;
+      cursor: pointer;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+      z-index: 1;
+    }
+    .card:hover {
+      transform: scale(1.05) translateY(-6px);
+      z-index: 100;
+      box-shadow: 0 20px 30px -8px rgba(0,0,0,0.5);
+    }
+    .card-img {
+      position: relative;
+      width: 100%;
+      height: 140px;
+      background-size: cover;
+      background-position: center;
+    }
+    .live-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: #E50914;
+      color: white;
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      z-index: 5;
+    }
+    .card-info {
+      padding: 0.7rem 0.8rem 0.9rem;
+    }
+    .card-info h4 {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .card-info .channel {
+      font-size: 0.7rem;
+      color: #79B8F3;
+      font-weight: 500;
+    }
+    .card-info .time {
+      font-size: 0.65rem;
+      color: #8c9aa8;
+      margin-top: 4px;
+    }
+    .hover-details {
+      position: absolute;
+      bottom: 100%;
+      left: 0;
+      right: 0;
+      background: #0F171E;
+      backdrop-filter: blur(12px);
+      border-radius: 12px 12px 0 0;
+      padding: 10px;
+      margin-bottom: 6px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(8px);
+      transition: all 0.2s ease;
+      z-index: 101;
+      border-bottom: 1px solid #79B8F3;
+      pointer-events: none;
+    }
+    .card:hover .hover-details {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    .hover-details h5 {
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .hover-details .news-category {
+      font-size: 0.6rem;
+      color: #79B8F3;
+      margin-bottom: 4px;
+    }
+
+    /* Cart Sidebar */
+    .cart-sidebar {
+      position: fixed;
+      top: 0;
+      right: -400px;
+      width: 380px;
+      height: 100%;
+      background: #0F171E;
+      border-left: 2px solid #79B8F3;
+      z-index: 2001;
+      transition: right 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      box-shadow: -5px 0 20px rgba(0,0,0,0.5);
+    }
+    .cart-sidebar.open {
+      right: 0;
+    }
+    .cart-header {
+      padding: 1rem;
+      border-bottom: 1px solid #1A242F;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .close-cart {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+    .cart-items {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1rem;
+    }
+    .cart-item {
+      display: flex;
+      gap: 1rem;
+      padding: 0.8rem;
+      background: #1A242F;
+      border-radius: 8px;
+      margin-bottom: 0.8rem;
+    }
+    .cart-item img {
+      width: 60px;
+      height: 60px;
+      object-fit: cover;
+      border-radius: 6px;
+    }
+    .cart-item-info {
+      flex: 1;
+    }
+    .remove-item {
+      background: #E50914;
+      border: none;
+      color: white;
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .cart-footer {
+      padding: 1rem;
+      border-top: 1px solid #1A242F;
+      text-align: center;
+    }
+    .checkout-btn {
+      background: #79B8F3;
+      border: none;
+      padding: 0.7rem;
+      width: 100%;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Streaming Modal */
+    .stream-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #000000;
+      z-index: 2000;
+      display: flex;
+      flex-direction: column;
+      visibility: hidden;
+      opacity: 0;
+      transition: visibility 0.2s, opacity 0.3s ease;
+    }
+    .stream-modal.active {
+      visibility: visible;
+      opacity: 1;
+    }
+    .stream-header {
+      background: #0F171E;
+      padding: 0.8rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #1A242F;
+    }
+    .close-stream {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 1.6rem;
+      cursor: pointer;
+    }
+    .video-container {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #000000;
+    }
+    .live-player {
+      text-align: center;
+      max-width: 800px;
+      width: 90%;
+      background: #0F171E;
+      border-radius: 16px;
+      padding: 2rem;
+    }
+    .live-player i {
+      font-size: 3.5rem;
+      color: #79B8F3;
+      margin-bottom: 1rem;
+    }
+    .watch-now-btn {
+      background: #79B8F3;
+      color: #0F171E;
+      border: none;
+      padding: 10px 28px;
+      border-radius: 30px;
+      font-weight: 700;
+      margin-top: 20px;
+      cursor: pointer;
+    }
+
+    /* Footer */
+    .prime-footer {
+      background: #0F171E;
+      border-top: 1px solid #1A242F;
+      padding: 2rem 2rem 1.5rem;
+      margin-top: 2rem;
+    }
+    .footer-grid {
+      max-width: 1300px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+    .footer-col h4 {
+      color: #FFFFFF;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+    .footer-col ul {
+      list-style: none;
+    }
+    .footer-col ul li {
+      margin-bottom: 0.6rem;
+    }
+    .footer-col ul li a {
+      color: #8c9aa8;
+      text-decoration: none;
+      font-size: 0.8rem;
+      transition: 0.2s;
+    }
+    .social-icons {
+      display: flex;
+      gap: 1rem;
+      margin-top: 0.8rem;
+    }
+    .social-icons a {
+      width: 34px;
+      height: 34px;
+      background: #1A242F;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      font-size: 1rem;
+      transition: 0.2s;
+    }
+    .footer-bottom {
+      text-align: center;
+      padding-top: 1.5rem;
+      border-top: 1px solid #1A242F;
+      color: #8c9aa8;
+      font-size: 0.7rem;
+    }
+    @media (max-width: 600px) {
+      .cart-sidebar { width: 100%; right: -100%; }
+      .card { width: 180px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ========= TOP AMAZON NAVIGATION WITH SEARCH INPUT ========= -->
+<div class="amazon-top-bar">
+ 
+  <button class="top-bar-toggle" id="topBarToggle"><i class="fas fa-bars"></i></button>
+  
+ 
+  
+  <!-- Email Input -->
+  <div class="top-email">
+    <i class="fas fa-envelope"></i>
+    <input type="email" placeholder="Email for updates" id="topEmailInput">
+  </div>
+  
+  <!-- Cart Icon with Counter -->
+  <div class="cart-icon" id="cartIcon">
+    <i class="fas fa-shopping-cart"></i>
+    <span class="cart-count" id="cartCount">0</span>
+  </div>
+  
+  <div class="amazon-nav-links" id="topNavLinks">
+   
+    <a href="#">Today's Deals</a>
+    <a href="#">Gift Cards</a>
+    <a href="#">Sell</a>
+    <a href="#">Registry</a>
+    <a href="#" class="prime-badge">Africian Diaspora</a>
+    <a href="#">Customer Service</a>
+  </div>
+  <div class="location-text">
+    <i class="fas fa-globe"></i> EN
+  </div>
+</div>
+
+<!-- ========= PRIME VIDEO MAIN NAVIGATION ========= -->
+<nav class="prime-nav">
+  <div class="prime-logo"><img src="images\clear-African Diaspora Channels Logo-Picsart-BackgroundRemover.jpg"></div>
+  <button class="mobile-menu-btn" id="mobileMenuBtn"><i class="fas fa-bars"></i></button>
+  <ul class="prime-menu" id="primeMenu">
+    <li><a href="#" class="active">Home</a></li>
+    <li><a href="#">Live TV(HLS)</a></li>
+    <li><a href="#">News</a></li>
+    <li><a href="#">Audio</a></li>
+    <li><a href="#">Shows</a></li>
+    <li><a href="#">Podcast</a></li>
+    <li><a href="#">Events</a></li>
+  </ul>
+  <div class="prime-actions">
+    <i class="fas fa-search" id="searchIcon"></i>
+    <div class="avatar"><i class="fas fa-user" style="font-size: 0.8rem;"></i></div>
+  </div>
+</nav>
+
+
+
+<!-- Location Warning -->
+<div class="location-warning"><i class="fas fa-map-marker-alt"></i> Traveling or based outside United States? Video availability outside of United States varies. Sign in to see videos available to you.</div>
+
+<!-- Hero Section -->
+<div class="hero-section">
+  <div class="hero-banner"></div>
+  <div class="slider-container" id="heroSlider">
+    <div class="slide active" style="background-image: url('https://images.unsplash.com/photo-1504711434969-e33886168f5c?q=80&w=1920&auto=format')"><div class="slide-overlay"></div><div class="hero-content"><h1>Live TV: CRBC TV</h1><p class="hero-description">Breaking coverage from world leaders.</p><div class="hero-buttons"><button class="btn-watch">Watch Live</button><button class="btn-info">More Info</button></div></div></div>
+    <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1585951237318-9ea5e175b891?q=80&w=1920&auto=format')">
+      <div class="pop-image"><img src="images\The_Real_Flyer_3_20260402001640_20260411170103.png"></div><div class="slide-overlay"></div><div class="hero-content"><h1>REAL TALK</h1><p class="hero-description">Now in Africa Diaspora</p><div class="hero-buttons"><button class="btn-watch">Live Now</button></div></div></div>
+    <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?q=80&w=1920&auto=format')"><div class="slide-overlay"></div><div class="hero-content"><h1>LEASED ACCESS</h1><p class="hero-description">News, Sports, DJ, Announcements.</p><div class="hero-buttons"><button class="btn-watch">Watch</button></div></div></div>
+    <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?q=80&w=1920&auto=format')"><div class="slide-overlay"></div><div class="hero-content"><h1>Club 69 Live Radio</h1><p class="hero-description">Online Radio.</p><div class="hero-buttons"><button class="btn-watch">Listen</button></div></div></div>
+    <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1504608524841-42fe6f032f9b?q=80&w=1920&auto=format')"><div class="slide-overlay"></div><div class="hero-content"><h1>CRBC Radio</h1><p class="hero-description">Online Radio.</p><div class="hero-buttons"><button class="btn-watch">Listen</button></div></div></div>
+    <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1504608524841-42fe6f032f9b?q=80&w=1920&auto=format')">
+     <div class="pop-image"><img src="images\image (1).png"></div> <div class="slide-overlay"></div><div class="hero-content"><h1>LIVE EVENTS</h1><p class="hero-description">Full streaming & coverage</p><div class="hero-buttons"><button class="btn-watch">Watch Out!</button></div></div></div>
+  </div>
+</div>
+  <div class="hero-bullets" id="heroBullets"></div>
+</div>
+
+<div class="rows-container" id="appRows"></div>
+
+<!-- Footer -->
+<footer class="prime-footer"><div class="footer-grid"><div class="footer-col"><h4>Get to Know Us</h4><ul><li><a href="#">About Prime Video</a></li><li><a href="#">Careers</a></li></ul></div><div class="footer-col"><h4>Make Money with Us</h4><ul><li><a href="#">Sell on Amazon</a></li><li><a href="#">Become an Affiliate</a></li></ul></div><div class="footer-col"><h4>Let Us Help You</h4><ul><li><a href="#">Your Account</a></li><li><a href="#">Help Center</a></li></ul></div><div class="footer-col"><h4>Follow Us</h4><div class="social-icons"><a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fab fa-twitter"></i></a><a href="#"><i class="fab fa-instagram"></i></a></div></div></div><div class="footer-bottom"><p>© 2025 Prime Video | <a href="#">Terms of Use</a> | <a href="#">Privacy Policy</a></p><p>🇺🇸 English (US) | 🇳🇬 Nigerian Naira</p></div></footer>
+
+<!-- Streaming Modal -->
+ <!-- STREAMING MODAL -->
+<div id="streamModal" class="stream-modal">
+  <div class="stream-header">
+    <h3><i class="fas fa-tv"></i> <span id="streamTitle">Prime Video Live</span></h3>
+    <button class="close-stream" id="closeStreamBtn"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="video-container">
+    <div class="live-player">
+      <i class="fas fa-play-circle"></i>
+      <div class="live-tag">🔴 LIVE NOW</div>
+      <h2 id="streamNewsTitle">News Broadcast</h2>
+      <p id="streamDescription" style="color:#b0c4de;">Live coverage from our news desk.</p>
+      <button class="watch-now-btn" id="watchLiveBtn"><i class="fas fa-play"></i> Watch Live Stream</button>
+    </div>
+  </div>
+  <div class="stream-info" id="streamMeta"></div>
+</div>
+
+
+
+<script>
+  // News Data
+  const newsData = {
+    local: { title: "📍 Live TV", icon: "fa-city", items: [
+      { id: 1, title: "NY1 News", channel: "Spectrum News", thumbnail: "https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=400", description: "New York's 24-hour local news.", badge: "LIVE", category: "Local", duration: "Live" },
+      { id: 2, title: "Chicago Tribune", channel: "Tribune", thumbnail: "https://images.unsplash.com/photo-1494522358652-f30e61a19d0d?w=400", description: "Windy City breaking news.", badge: "LIVE", category: "Local", duration: "Live" }
+    ]},
+    national: { title: "TV Shows", icon: "fa-flag-usa", items: [
+      { id: 3, title: "CNN National Desk", channel: "CNN", thumbnail: "https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=400", description: "Breaking news from DC.", badge: "LIVE", category: "National", duration: "Live" },
+      { id: 4, title: "FOX News Live", channel: "FOX", thumbnail: "https://images.unsplash.com/photo-1580894894513-541e068a3e2b?w=400", description: "Politics and analysis.", badge: "LIVE", category: "National", duration: "Live" }
+    ]},
+    business: { title: "📊 Events", icon: "fa-chart-line", items: [
+      { id: 5, title: "Bloomberg Markets", channel: "Bloomberg", thumbnail: "https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?w=400", description: "Live market data.", badge: "LIVE", category: "Business", duration: "Live" }
+    ]},
+    weather: { title: "🌤️ Podcast", icon: "fa-cloud-sun", items: [
+      { id: 6, title: "Weather Channel", channel: "TWC", thumbnail: "https://images.unsplash.com/photo-1504608524841-42fe6f032f9b?w=400", description: "Live radar alerts.", badge: "LIVE", category: "Weather", duration: "Live" }
+    ]}
+  };
+
+  let cart = [];
+  function updateCartUI() {
+    document.getElementById('cartCount').innerText = cart.length;
+    const cartContainer = document.getElementById('cartItemsList');
+    if (cart.length === 0) { cartContainer.innerHTML = '<p style="text-align: center; color: #8c9aa8;">Your cart is empty</p>'; return; }
+    cartContainer.innerHTML = cart.map(item => `<div class="cart-item"><img src="${item.thumbnail}"><div class="cart-item-info"><h4>${item.title}</h4><p>${item.channel}</p></div><button class="remove-item" data-id="${item.id}">Remove</button></div>`).join('');
+    document.querySelectorAll('.remove-item').forEach(btn => btn.addEventListener('click', (e) => { const id = parseInt(btn.dataset.id); cart = cart.filter(i => i.id !== id); updateCartUI(); }));
+  }
+  function addToCart(program) { if (!cart.find(i => i.id === program.id)) { cart.push({ ...program }); updateCartUI(); alert(`📺 "${program.title}" added to cart`); } else alert('Already in cart'); }
+
+  function createCard(program) {
+    const card = document.createElement('div'); card.className = 'card';
+    card.innerHTML = `<div class="card-img" style="background-image: url('${program.thumbnail}');">${program.badge ? `<div class="live-badge"><i class="fas fa-circle"></i> ${program.badge}</div>` : ''}</div><div class="hover-details"><h5>${program.title}</h5><div class="news-category">${program.channel}</div><div class="desc-preview">${program.description.substring(0, 60)}...</div></div><div class="card-info"><h4>${program.title}</h4><div class="channel">${program.channel}</div><div class="time"><i class="far fa-clock"></i> ${program.duration}</div></div>`;
+    card.addEventListener('click', () => openLiveStream(program));
+    const addBtn = document.createElement('button'); addBtn.innerHTML = '<i class="fas fa-cart-plus"></i> Add'; addBtn.style.cssText = 'position:absolute;bottom:70px;right:8px;background:#79B8F3;border:none;border-radius:20px;padding:4px 10px;font-size:0.65rem;cursor:pointer;z-index:15;'; addBtn.addEventListener('click', (e) => { e.stopPropagation(); addToCart(program); });
+    card.appendChild(addBtn);
+    return card;
+  }
+
+  function createInfiniteSlider(section) {
+    const wrapper = document.createElement('div'); wrapper.className = 'infinite-slider-wrapper';
+    const track = document.createElement('div'); track.className = 'infinite-track';
+    const items = section.items;
+    const duplicated = [...items, ...items, ...items];
+    duplicated.forEach(prog => track.appendChild(createCard({ ...prog, id: `${prog.id}-${Math.random()}` })));
+    wrapper.appendChild(track);
+    track.addEventListener('scroll', () => { const maxScroll = track.scrollWidth - track.clientWidth; if (track.scrollLeft >= maxScroll - 300) track.scrollLeft = track.scrollLeft - items.length * (250 + 16); else if (track.scrollLeft <= 50) track.scrollLeft = track.scrollLeft + items.length * (250 + 16); });
+    return wrapper;
+  }
+
+  function renderRows() {
+    const container = document.getElementById('appRows'); container.innerHTML = '';
+    for (const [key, section] of Object.entries(newsData)) {
+      const rowDiv = document.createElement('div'); rowDiv.className = 'row';
+      rowDiv.innerHTML = `<div class="row-header"><h2><i class="fas ${section.icon}"></i> ${section.title}</h2><a class="explore-link">See all →</a></div><div id="slider-${key}" class="infinite-slider-placeholder"></div><button class="scroll-arrow left"><i class="fas fa-chevron-left"></i></button><button class="scroll-arrow right"><i class="fas fa-chevron-right"></i></button>`;
+      container.appendChild(rowDiv);
+      const placeholder = rowDiv.querySelector(`.infinite-slider-placeholder`);
+      const slider = createInfiniteSlider(section);
+      placeholder.appendChild(slider);
+      const track = slider.querySelector('.infinite-track');
+      rowDiv.querySelector('.scroll-arrow.left').addEventListener('click', () => track.scrollBy({ left: -380, behavior: 'smooth' }));
+      rowDiv.querySelector('.scroll-arrow.right').addEventListener('click', () => track.scrollBy({ left: 380, behavior: 'smooth' }));
+    }
+  }
+
+  // Search Functionality
+  function performSearch() {
+    const query = document.getElementById('searchInput').value.trim().toLowerCase();
+    if (!query) { alert('Please enter a search term'); return; }
+    let results = [];
+    for (let cat of Object.values(newsData)) {
+      results.push(...cat.items.filter(item => item.title.toLowerCase().includes(query) || item.channel.toLowerCase().includes(query)));
+    }
+    if (results.length > 0) {
+      alert(`🔍 Found ${results.length} result(s) for "${query}":\n${results.map(r => `• ${r.title} (${r.channel})`).join('\n')}`);
+    } else {
+      alert(`No results found for "${query}". Try searching for: news, live, cnn, bloomberg, weather`);
+    }
+  }
+
+  // Modal
+  const modal = document.getElementById('streamModal'); const streamTitle = document.getElementById('streamTitle'); const streamNewsTitle = document.getElementById('streamNewsTitle'); const streamDesc = document.getElementById('streamDescription'); const closeStreamBtn = document.getElementById('closeStreamBtn'); const watchLiveBtn = document.getElementById('watchLiveBtn');
+  function openLiveStream(prog) { streamTitle.innerText = `${prog.title}`; streamNewsTitle.innerText = prog.title; streamDesc.innerText = prog.description; modal.classList.add('active'); watchLiveBtn.onclick = () => alert(`🎥 Now streaming: ${prog.title} live`); }
+  function closeModal() { modal.classList.remove('active'); }
+  closeStreamBtn.addEventListener('click', closeModal); modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+
+  // Hero Slider
+  const heroSlides = document.querySelectorAll('.slide'); const bulletsDiv = document.getElementById('heroBullets'); let currentHero = 0, heroInterval;
+  function initBullets() { bulletsDiv.innerHTML = ''; heroSlides.forEach((_, i) => { const bullet = document.createElement('div'); bullet.classList.add('bullet'); if (i === 0) bullet.classList.add('active'); bullet.addEventListener('click', () => { clearInterval(heroInterval); goToSlide(i); startAuto(); }); bulletsDiv.appendChild(bullet); }); }
+  function goToSlide(index) { heroSlides.forEach((s, i) => s.classList.toggle('active', i === index)); document.querySelectorAll('.bullet').forEach((b, i) => b.classList.toggle('active', i === index)); currentHero = index; }
+  function nextSlide() { goToSlide((currentHero + 1) % heroSlides.length); }
+  function startAuto() { if (heroInterval) clearInterval(heroInterval); heroInterval = setInterval(nextSlide, 5500); }
+  initBullets(); startAuto();
+
+  // Navigation Toggles
+  document.getElementById('topBarToggle').addEventListener('click', () => { document.getElementById('topNavLinks').classList.toggle('show'); });
+  document.getElementById('mobileMenuBtn').addEventListener('click', () => { document.getElementById('primeMenu').classList.toggle('show'); });
+
+  // Cart Sidebar
+  const cartSidebar = document.getElementById('cartSidebar'); const cartIcon = document.getElementById('cartIcon'); const closeCartBtn = document.getElementById('closeCartBtn');
+  cartIcon.addEventListener('click', () => cartSidebar.classList.add('open'));
+  closeCartBtn.addEventListener('click', () => cartSidebar.classList.remove('open'));
+  document.getElementById('checkoutBtn').addEventListener('click', () => { if (cart.length > 0) alert(`✅ Proceeding with ${cart.length} item(s).`); else alert('Cart is empty'); });
+
+  // Search Event Listeners
+  document.getElementById('searchButton').addEventListener('click', performSearch);
+  document.getElementById('searchInput').addEventListener('keypress', (e) => { if (e.key === 'Enter') performSearch(); });
+  document.getElementById('searchIcon').addEventListener('click', () => { document.getElementById('searchInput').focus(); });
+  document.getElementById('topEmailInput').addEventListener('keypress', (e) => { if (e.key === 'Enter' && e.target.value) alert(`📧 Thanks! Updates sent to ${e.target.value}`); });
+  document.querySelectorAll('.btn-watch').forEach(btn => btn.addEventListener('click', (e) => { e.stopPropagation(); alert('🔴 Opening live stream...'); }));
+  document.querySelectorAll('.explore-link').forEach(link => link.addEventListener('click', () => alert('Explore all categories')));
+
+  renderRows();
+</script>
+</body>
+</html>
